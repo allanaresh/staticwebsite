@@ -7,7 +7,10 @@ function ProductTable({ products, filterText, inStockOnly }) {
 
   products.sort((a, b) => {
     if (a.category.localeCompare(b.category) === 0) {
-      return a.stocked && a.stocked === b.stocked ? 1 : -1;
+      if (a.stocked && a.stocked === b.stocked) {
+        return a.name.localeCompare(b.name);
+      }
+      return b.stocked && a.stocked !== b.stocked ? 1 : -1;
     }
     return a.category.localeCompare(b.category);
   });
